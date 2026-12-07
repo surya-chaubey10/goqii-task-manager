@@ -1,0 +1,12 @@
+.env
+node_modules/
+backend/vendor/
+backend/.env
+backend/database/database.sqlite
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+bonus-node-pg/node_modules/
+bonus-node-pg/.env
+.DS_Store
+Thumbs.db
