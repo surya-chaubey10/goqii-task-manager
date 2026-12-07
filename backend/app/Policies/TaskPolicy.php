@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\Task;
+use App\Models\User;
+
+/**
+ * Enforces RBAC ownership rules on tasks.
+ * Admins may manage all tasks; regular users only their own.
+ */
+class TaskPolicy
+{
+    public function view(User $user, Task $task): bool
+    {
+        return $user->isAdmin() || $task->user_id === $user->id;
+    }
+
+    public function update(User $user, Task $task): bool
+    {
+        return $user->isAdmin() || $task->user_id === $user->id;
+    }
+
+    public function delete(User $user, Task $task): bool
+    {
+        return $user->isAdmin() || $task->user_id === $user->id;
+    }
+}
